@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Your Name</title>
+  <style>
+    :root {
+      --bg: #05060a;
+      --fg: #e6e9f5;
+      --muted: #8f9bb3;
+      --accent: #6cf1d6;
+      --accent-2: #6d8bff;
+      --card: rgba(255, 255, 255, 0.05);
+      --glass: rgba(255, 255, 255, 0.08);
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      --radius: 18px;
+      --max-w: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--fg);
+      background: radial-gradient(circle at 20% 20%, rgba(108, 241, 214, 0.12), transparent 25%),
+                  radial-gradient(circle at 80% 0%, rgba(109, 139, 255, 0.14), transparent 30%),
+                  var(--bg);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-2); }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 6, 10, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      z-index: 10;
+    }
+
+    nav {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--fg);
+    }
+
+    .brand span {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 20px rgba(108, 241, 214, 0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .pill {
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(120deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      max-width: var(--max-w);
+      margin: 4rem auto 3rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0.6rem 0;
+      font-size: clamp(2.6rem, 5vw, 3.8rem);
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 40ch;
+      margin-bottom: 1.4rem;
+    }
+
+    .cta {
+      display: inline-flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.9rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--fg);
+      font-weight: 600;
+      transition: transform 0.12s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.24); }
+    .btn-primary {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      color: #071019;
+      box-shadow: 0 10px 30px rgba(109, 139, 255, 0.25);
+    }
+
+    .glow-card {
+      position: relative;
+      padding: 1.4rem;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .glow-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 15% 20%, rgba(108, 241, 214, 0.15), transparent 30%),
+                  radial-gradient(circle at 85% 30%, rgba(109, 139, 255, 0.18), transparent 25%);
+      filter: blur(30px);
+      opacity: 0.8;
+    }
+    .glow-card > * { position: relative; z-index: 1; }
+
+    .avatar {
+      width: min(280px, 70vw);
+      justify-self: center;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(160deg, rgba(108, 241, 214, 0.18), rgba(109, 139, 255, 0.2));
+      box-shadow: var(--shadow);
+      padding: 1.1rem;
+    }
+
+    .section {
+      max-width: var(--max-w);
+      margin: 0 auto 3.5rem;
+      padding: 0 1.5rem;
+    }
+
+    .section h2 {
+      margin-bottom: 0.5rem;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+    .section p.meta { color: var(--muted); margin-top: 0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .project {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .project small { color: var(--muted); }
+    .project .stack { display: inline-flex; gap: 0.5rem; flex-wrap: wrap; }
+    .chip {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.85rem;
+    }
+
+    .timeline {
+      margin-top: 1.6rem;
+      border-left: 1px dashed rgba(255, 255, 255, 0.12);
+      padding-left: 1rem;
+    }
+    .timeline-item {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.35rem;
+      top: 0.35rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 6px rgba(108, 241, 214, 0.08);
+    }
+    .timeline-item h3 { margin: 0 0 0.1rem; }
+    .timeline-item small { color: var(--muted); }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    .bar span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem 3rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(5, 6, 10, 0.7);
+    }
+
+    /* Simple fade/slide on scroll */
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    [data-animate].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      nav { flex-wrap: wrap; gap: 0.75rem; }
+      .nav-links { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand"><span></span> Erwin B. Tacang Jr</div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact" class="pill">Let’s talk</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div data-animate>
+        <div class="tag">Product-minded engineer · Frontend & Systems</div>
+        <h1>Designing reliable experiences with a playful edge.</h1>
+        <p class="lead">
+          I build expressive interfaces, resilient systems, and thoughtful
+          developer experiences. I like solving the hard 20% that unlocks the
+          delightful 80%.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">View projects</a>
+          <a class="btn" href="#contact">Book a chat</a>
+        </div>
+      </div>
+      <div class="avatar glow-card" data-animate>
+        <div style="font-weight:700;font-size:1.1rem;margin-bottom:0.4rem;">Signature Blend</div>
+        <p style="color:var(--muted);margin:0;">Systems thinking · Visual craft · Shipping fast</p>
+        <div style="height:180px; margin:1rem 0; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); box-shadow: inset 0 0 40px rgba(0,0,0,0.35); background:rgba(255,255,255,0.04); display:flex; align-items:center; justify-content:center;">
+          <img src="https://scontent.fcgy2-3.fna.fbcdn.net/v/t39.30808-6/476232835_2017801925407391_1712345175707793103_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHAKVnMdiDzvtWi7s-OB72YH7ggptSXXE8fuCCm1JdcT1gmyhrh487qYLx2nER287NkqSV5wOtOIFBQHwQ--wCg&_nc_ohc=vetDH4yjuukQ7kNvwEN4NXs&_nc_oc=AdlGjXDR0GiurR_OwsDdRUN9ido4dQ4dQnaQnT6nWaOgV0oE9MGTy4x7GbXG0kL43v4&_nc_zt=23&_nc_ht=scontent.fcgy2-3.fna&_nc_gid=PfXdTx8C93qy1Evenj5aIQ&oh=00_Afm5AHDYeD2FPISb5KW6TqslvafxK-Y6X6Fh0iBqLLQGCw&oe=69419D33" alt="Portrait of Erwin B. Tacang Jr" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
+        <small style="color:var(--muted);">Currently exploring design systems, real-time UX, and fast data flows.</small>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <h2>Selected Work</h2>
+      <p class="meta">A few projects I loved building and iterating on.</p>
+      <div class="grid">
+        <article class="glow-card project" data-animate>
+          <div class="tag">2024 · Live</div>
+          <h3>Pulseboard</h3>
+          <p>Realtime ops dashboard with WebSocket streams, anomaly alerts, and collaborative notes layered over live metrics.</p>
+          <div class="stack">
+            <span class="chip">TypeScript</span><span class="chip">WebSockets</span><span class="chip">Redis</span>
+          </div>
+          <a href="#" class="pill">View case study</a>
+        </article>
+        <article class="glow-card project" data-animate>
+          <div class="tag">2023 · OSS</div>
+          <h3>Sketchline</h3>
+          <p>Lightweight canvas engine for product walkthroughs, with timeline scrubbing and exportable motion recipes.</p>
+          <div class="stack">
+            <span class="chip">Canvas</span><span class="chip">WebGL</span><span class="chip">Vite</span>
+          </div>
+          <a href="#" class="pill">Explore repo</a>
+        </article>
+        <article class="glow-card project" data-animate>
+          <div class="tag">2022 · Startup</div>
+          <h3>Northwind OS</h3>
+          <p>Design system + component SDK shipped to partners, with tokens pipeline, theming CLI, and accessibility baked in.</p>
+          <div class="stack">
+            <span class="chip">Design Tokens</span><span class="chip">React</span><span class="chip">Storybook</span>
+          </div>
+          <a href="#" class="pill">See system</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <h2>Experience</h2>
+      <p class="meta">Pattern of building products end-to-end.</p>
+      <div class="timeline">
+        <div class="timeline-item" data-animate>
+          <h3>Principal Engineer · Moonwave</h3>
+          <small>2022 — Present · Led platform foundations</small>
+          <p>Scaled design system to 40+ teams, introduced DX guardrails, reduced build times by 35%, and shipped real-time collaboration.</p>
+        </div>
+        <div class="timeline-item" data-animate>
+          <h3>Senior Frontend · Atlas Labs</h3>
+          <small>2019 — 2022 · Growth & product</small>
+          <p>Rebuilt onboarding funnel, adding adaptive experiments that lifted activation by 18% while keeping instrumentation sane.</p>
+        </div>
+        <div class="timeline-item" data-animate>
+          <h3>Founder · Polaro Studio</h3>
+          <small>2016 — 2019 · Bootstrapped</small>
+          <p>Delivered bespoke web experiences for early-stage startups. Shipped fast, kept uptime, and iterated on user feedback loops.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <h2>Capabilities</h2>
+      <p class="meta">A blend of frontend craft, systems rigor, and product intuition.</p>
+      <div class="skills">
+        <div class="glow-card" data-animate>
+          <strong>Design Systems</strong>
+          <p class="meta">Tokens, theming, accessibility, docs.</p>
+          <div class="bar"><span style="width: 92%;"></span></div>
+        </div>
+        <div class="glow-card" data-animate>
+          <strong>Frontend Architecture</strong>
+          <p class="meta">Microfrontends, state machines, perf.</p>
+          <div class="bar"><span style="width: 88%;"></span></div>
+        </div>
+        <div class="glow-card" data-animate>
+          <strong>Systems & APIs</strong>
+          <p class="meta">REST, websockets, queues, observability.</p>
+          <div class="bar"><span style="width: 82%;"></span></div>
+        </div>
+        <div class="glow-card" data-animate>
+          <strong>Product Delivery</strong>
+          <p class="meta">MVPs, experiments, roadmap shaping.</p>
+          <div class="bar"><span style="width: 85%;"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Let’s Collaborate</h2>
+      <p class="meta">Have a challenge or idea? I’d love to hear it.</p>
+      <div class="glow-card" data-animate style="display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;align-items:center;">
+        <div>
+          <p>Available for select collaborations, advisory, and rapid prototyping sprints.</p>
+          <div class="stack" style="margin-top:1rem;">
+            <span class="chip">Email: erwintacang1234@gmail.com</span>
+            <span class="chip">Contact #: 09560075926</span>
+            <span class="chip">LinkedIn: Erwin </span>
+          </div>
+        </div>
+        <form style="display:grid;gap:0.75rem;">
+          <input required type="text" placeholder="Your name" style="padding:0.9rem;border-radius:12px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.03);color:var(--fg);">
+          <input required type="email" placeholder="Email or handle" style="padding:0.9rem;border-radius:12px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.03);color:var(--fg);">
+          <textarea rows="3" placeholder="Project, idea, or topic" style="padding:0.9rem;border-radius:12px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.03);color:var(--fg);resize:vertical;"></textarea>
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Erwin B. Tacang Jr. Crafted with care and a bit of curiosity.
+  </footer>
+
+  <script>
+    // Fade in elements when they enter the viewport
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll("[data-animate]").forEach(el => observer.observe(el));
+
+    // Dynamic year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
